@@ -18,7 +18,7 @@ export function createEvidenceLoader({origin,serviceToken,signingSecret,issuer,f
    !id(input.principal)||input.principal!==input.tenantId||!id(input.venue)||
    !/^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|[A-Z][A-Z0-9._:-]{1,31})$/.test(input.mint))
    throw Error("INVALID_EVIDENCE_SUBJECT");
-  const target=new URL("/v1/trading/trusted-context",root);
+  const target=new URL("/api/trading/trusted-context",root);
   const response=await fetchImpl(target,{
    method:"POST",headers:{"authorization":"Bearer "+serviceToken,"content-type":"application/json"},
    body:JSON.stringify({schema:"senda.trusted-context.request.v1",tenantId:input.tenantId,
