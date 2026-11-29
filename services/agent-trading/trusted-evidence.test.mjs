@@ -39,3 +39,7 @@ test("missing configuration never creates a permissive loader",()=>{
  assert.throws(()=>createEvidenceLoader({origin:"http://public.example",serviceToken:token,signingSecret:secret,issuer:"senda-ingestor"}));
  assert.throws(()=>createEvidenceLoader({origin:"https://ingestor.example",serviceToken:"weak",signingSecret:secret,issuer:"senda-ingestor"}));
 });
+
+test("risk request ID is part of the signed evidence context",async()=>{
+ await assert.rejects(()=>make(signed({...body,requestId:"otherrequest"}))(input));
+});
