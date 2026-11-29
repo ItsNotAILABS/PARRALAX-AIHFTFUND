@@ -18,10 +18,15 @@ jobs:
       - name: Pretrade hard-stop risk policies
         run: node --test services/agent-trading/pretrade.test.mjs services/agent-trading/execution-quality.test.mjs
       - name: Market research swarm veto/timeout
-        run: node --test services/agent-trading/research-swarm.test.mjs
+        run: node --test services/agent-trading/research-swarm.test.mjs services/agent-trading/live-workers.test.mjs services/agent-trading/trusted-evidence.test.mjs
       - name: Financial backend static syntax
         run: |
           node --check services/agent-trading/pretrade.mjs
           node --check services/agent-trading/server.mjs
           node --check services/agent-trading/execution-quality.mjs
           node --check services/agent-trading/research-swarm.mjs
+          node --check services/agent-trading/main.mjs
+          node --check services/agent-trading/research-server.mjs
+          node --check services/agent-trading/research-main.mjs
+          node --check services/agent-trading/live-workers.mjs
+          node --check services/agent-trading/trusted-evidence.mjs
