@@ -7,7 +7,7 @@ const secret="private-signing-key-".repeat(3),token="private-service-token-".rep
 const mint="So11111111111111111111111111111111111111112";
 const input={requestId:"req1",tenantId:"tenant1",agentId:"agent1",quoteId:"quote1",venue:"jupiter",mint,principal:"tenant1"};
 const body={schema:"senda.signed-context.v1",issuer:"senda-ingestor",tenantId:"tenant1",
- agentId:"agent1",quoteId:"quote1",venue:"jupiter",mint,issuedAt:time,
+ agentId:"agent1",quoteId:"quote1",requestId:"req1",venue:"jupiter",mint,issuedAt:time,
  portfolio:{equityUsd:100,dayStartEquityUsd:100,peakEquityUsd:100,exposureUsd:0,dailyTurnoverUsd:0,reservedUsd:0,openOrders:0},
  limits:{allowedVenues:["jupiter"],allowedMints:[mint],allowedSides:["buy"],maxOrderUsd:20,
  maxGrossUsd:40,maxTurnoverUsd:100,maxDailyLossPct:0.03,maxDrawdownPct:0.1,maxLeverage:1,
