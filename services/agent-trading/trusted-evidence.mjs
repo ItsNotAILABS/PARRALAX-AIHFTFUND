@@ -30,7 +30,7 @@ export function createEvidenceLoader({origin,serviceToken,signingSecret,issuer,f
   const record=await response.json();
   if(record?.schema!=="senda.signed-context.v1"||record?.issuer!==issuer||
    record?.tenantId!==input.tenantId||record?.agentId!==input.agentId||
-   record?.quoteId!==input.quoteId||record?.venue!==input.venue||
+   record?.quoteId!==input.quoteId||record?.requestId!==input.requestId||record?.venue!==input.venue||
    record?.mint!==input.mint||!Number.isSafeInteger(record?.issuedAt)||
    record.issuedAt>now()+2000||now()-record.issuedAt>4000||
    typeof record.signature!=="string"||!/^[a-f0-9]{64}$/.test(record.signature)||
