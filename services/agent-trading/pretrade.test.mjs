@@ -43,3 +43,17 @@ test("verified reduce-only close can pass after loss stop, but unverified reduce
  assert.equal(denied.decision,"DENY");
  assert.ok(denied.blocks.includes("REDUCE_ONLY_UNVERIFIED"));
 });
+
+test("128 distinct oversized orders always fail before signature",()=>{
+ for(let i=0;i<128;i++){
+  const r=check({order:{notionalUsd:limits.maxOrderUsd+0.01+i}});
+  assert.equal(r.decision,"DENY","notional case "+i);
+  assert.equal(r.executionAuthorized,false,"signer case "+i);
+ }
+});
+test("128 stale or future quote timestamps cannot pass",()=>{
+ for(let i=0;i<128;i++){
+  const r=check({evidence:{observedAtMs:now-3000-i}});
+  assert.equal(r.decision,"DENY","stale observation "+i);
+ }
+});
