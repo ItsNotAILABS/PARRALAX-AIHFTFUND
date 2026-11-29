@@ -16,7 +16,7 @@ export function createEvidenceLoader({origin,serviceToken,signingSecret,issuer,f
  return async function loadTrustedContext(input){
   if(!input||!id(input.tenantId)||!id(input.agentId)||!id(input.quoteId)||!id(input.requestId)||
    !id(input.principal)||input.principal!==input.tenantId||!id(input.venue)||
-   !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(input.mint))
+   !/^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|[A-Z][A-Z0-9._:-]{1,31})$/.test(input.mint))
    throw Error("INVALID_EVIDENCE_SUBJECT");
   const target=new URL("/v1/trading/trusted-context",root);
   const response=await fetchImpl(target,{
