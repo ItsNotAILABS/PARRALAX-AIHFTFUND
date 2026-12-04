@@ -3,7 +3,7 @@ const fail=(reason,blocks=[])=>({decision:"DENY",reason,blocks,executionAuthoriz
 const n=x=>typeof x==="number"&&Number.isFinite(x)&&x>=0;
 const p=x=>n(x)&&x>0;
 const id=x=>typeof x==="string"&&/^[a-zA-Z0-9._:-]{1,128}$/.test(x);
-const mint=x=>typeof x==="string"&&/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(x);
+const mint=x=>typeof x==="string"&&/^(?:[1-9A-HJ-NP-Za-km-z]{32,44}|[A-Z][A-Z0-9._:-]{1,31})$/.test(x);
 export const POLICY_VERSION="parralax.pretrade.v1";
 export const AGENT_ROLES=Object.freeze([
  {id:"market-data-qa",capabilities:["observe","quarantine-feed"]},
@@ -33,6 +33,7 @@ export function evaluatePretrade({order:o,portfolio:v,market:m,limits:l,evidence
  const blocked=[],check=(condition,reason)=>{if(condition)blocked.push(reason)};
  check(!l.allowedVenues.includes(o.venue),"VENUE");
  check(!l.allowedMints.includes(o.mint),"MINT");
+ check(o.venue==="jupiter"&&!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(o.mint),"JUPITER_REQUIRES_MINT");
  check(!l.allowedSides.includes(o.side),"SIDE");
  check(o.notionalUsd>l.maxOrderUsd,"ORDER_LIMIT");
  check(o.leverage>l.maxLeverage,"LEVERAGE_LIMIT");

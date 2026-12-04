@@ -41,3 +41,23 @@ node --test services/agent-trading/pretrade.test.mjs
 ```
 
 This command is to be run in PARRALAX CI. No passed test, actual order, receipt or deployment is asserted here. Source-based risk checks are not a substitute for execution-proof and security audits.
+
+## Wired private services
+
+- `main.mjs` listens on localhost:8793 by default. It requires `PARRALAX_PRETRADE_SERVICE_TOKEN`, `PARRALAX_EVIDENCE_ORIGIN`, `PARRALAX_EVIDENCE_SERVICE_TOKEN`, `PARRALAX_EVIDENCE_HMAC_KEY` and `PARRALAX_EVIDENCE_ISSUER`.
+- `trusted-evidence.mjs` calls Senda's `POST /api/trading/trusted-context`, verifies tenant, instrument, quote ID, expiry and HMAC SHA-256, and establishes trusted source claims **only after** signature verification.
+- `research-main.mjs` listens on localhost:8794 by default and requires an additional `PARRALAX_RESEARCH_SERVICE_TOKEN` and `SENDA_JUPITER_API_KEY`. It invokes `live-workers.mjs`: live Jupiter Tokens V2 metadata QA, Swap V2 indicative quote inspection, and the signed portfolio-risk gate. Missing evidence or a veto produces HOLD, not a trade.
+- `research-server.mjs` is a research-only HTTP API; a research status is never a profitable signal or signing permission.
+- Senda stores immutable user-bound policies, decisions and research receipts in Postgres. Its evidence lookup rejects stale or missing market/portfolio snapshots.
+
+**Unfinished:** verified external reconciler ingestion to the Senda evidence tables; provider contract certification, limits and quotas, full build/security tests, deployment, secure on-chain signer, and actual order-to-fill receipts. No real autonomous trading is enabled.
+
+### Source validation
+
+```sh
+node --test services/agent-trading/pretrade.test.mjs \
+  services/agent-trading/research-swarm.test.mjs \
+  services/agent-trading/live-workers.test.mjs \
+  services/agent-trading/trusted-evidence.test.mjs \
+  services/agent-trading/execution-quality.test.mjs
+```
